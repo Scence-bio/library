@@ -106,7 +106,15 @@ main > .wrap + .wrap { padding-top: 0; }
 .photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; }
 .about { background: var(--band); }
 .goal { font-size: 1.12rem; font-weight: 500; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding-block: 28px max(28px, env(safe-area-inset-bottom)); color: var(--soft); font-size: .92rem; }
+footer { color: var(--soft); font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding-block: 28px; }
+.maker { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; padding: 16px 20px calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--text); font-size: 1rem; }
+.maker a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.maker a:hover { color: var(--accent); }
+.maker svg { stroke: none; }
+.maker b { font-weight: 700; }
+.maker b span { color: var(--accent); }
+.maker .bracket { stroke: var(--accent); }
 
 @media (min-width: 760px) {
   .photos { grid-template-columns: 1fr 1fr; }

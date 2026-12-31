@@ -62,14 +62,14 @@ const SUBJECTS = {
 }
 const number = (l, n) => (['en', 'tr', 'kmr-Latn'].includes(l.tag) ? String(n) : String(n).replace(/\d/g, (d) => (l.tag === 'fa' ? '۰۱۲۳۴۵۶۷۸۹' : '٠١٢٣٤٥٦٧٨٩')[d]))
 const LANGS = [
-  { id: 'ku-sorani', path: '/', tag: 'ckb', search: 'ku', name: 'سۆرانی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زمان', skip: 'بڕۆ بۆ ناوەڕۆک', still: 'ڕاگرتنی گۆڕینی وێنەکان' },
-  { id: 'ku-badini', path: '/badini/', tag: 'kmr-Arab', name: 'بادینی', dir: 'rtl', theme: 'ڕوون یان تاری', choose: 'زمان', skip: 'هەڕە ناڤەڕۆکێ', still: 'ڕاوەستاندنا وێنەیان' },
-  { id: 'ku-badini-lat', path: '/badini-latin/', tag: 'kmr-Latn', search: 'ku-Latn', name: 'Badînî', dir: 'ltr', theme: 'Ronî an tarî', choose: 'Ziman', skip: 'Here naverokê', still: 'Rawestandina wêneyan' },
-  { id: 'ku-hawrami', path: '/hawrami/', tag: 'hac', name: 'هەورامی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زوان', skip: 'بچۆ بۆ ناوەڕۆک', still: 'ڕاگرتنی وێنەکان' },
-  { id: 'en', path: '/en/', tag: 'en', search: 'en', name: 'English', dir: 'ltr', theme: 'Light or dark', choose: 'Language', skip: 'Skip to the content', still: 'Stop the pictures from changing' },
-  { id: 'ar', path: '/ar/', tag: 'ar', search: 'ar', name: 'العربية', dir: 'rtl', theme: 'فاتح أو داكن', choose: 'اللغة', skip: 'انتقل إلى المحتوى', still: 'إيقاف تبديل الصور' },
-  { id: 'fa', path: '/fa/', tag: 'fa', search: 'fa', name: 'فارسی', dir: 'rtl', theme: 'روشن یا تیره', choose: 'زبان', skip: 'رفتن به محتوا', still: 'توقف تغییر تصویرها' },
-  { id: 'tr', path: '/tr/', tag: 'tr', search: 'tr', name: 'Türkçe', dir: 'ltr', theme: 'Açık veya koyu', choose: 'Dil', skip: 'İçeriğe geç', still: 'Resimlerin değişmesini durdur' },
+  { id: 'ku-sorani', path: '/', tag: 'ckb', search: 'ku', name: 'سۆرانی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زمان', skip: 'بڕۆ بۆ ناوەڕۆک', still: 'ڕاگرتنی گۆڕینی وێنەکان', history: 'مێژووی کتێبخانە' },
+  { id: 'ku-badini', path: '/badini/', tag: 'kmr-Arab', name: 'بادینی', dir: 'rtl', theme: 'ڕوون یان تاری', choose: 'زمان', skip: 'هەڕە ناڤەڕۆکێ', still: 'ڕاوەستاندنا وێنەیان', history: 'مێژوویا کتێبخانێ' },
+  { id: 'ku-badini-lat', path: '/badini-latin/', tag: 'kmr-Latn', search: 'ku-Latn', name: 'Badînî', dir: 'ltr', theme: 'Ronî an tarî', choose: 'Ziman', skip: 'Here naverokê', still: 'Rawestandina wêneyan', history: 'Dîroka kitêbxaneyê' },
+  { id: 'ku-hawrami', path: '/hawrami/', tag: 'hac', name: 'هەورامی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زوان', skip: 'بچۆ بۆ ناوەڕۆک', still: 'ڕاگرتنی وێنەکان', history: 'مێژووی کتێبخانە' },
+  { id: 'en', path: '/en/', tag: 'en', search: 'en', name: 'English', dir: 'ltr', theme: 'Light or dark', choose: 'Language', skip: 'Skip to the content', still: 'Stop the pictures from changing', history: 'Library History' },
+  { id: 'ar', path: '/ar/', tag: 'ar', search: 'ar', name: 'العربية', dir: 'rtl', theme: 'فاتح أو داكن', choose: 'اللغة', skip: 'انتقل إلى المحتوى', still: 'إيقاف تبديل الصور', history: 'تاريخ المكتبة' },
+  { id: 'fa', path: '/fa/', tag: 'fa', search: 'fa', name: 'فارسی', dir: 'rtl', theme: 'روشن یا تیره', choose: 'زبان', skip: 'رفتن به محتوا', still: 'توقف تغییر تصویرها', history: 'تاریخ کتابخانه' },
+  { id: 'tr', path: '/tr/', tag: 'tr', search: 'tr', name: 'Türkçe', dir: 'ltr', theme: 'Açık veya koyu', choose: 'Dil', skip: 'İçeriğe geç', still: 'Resimlerin değişmesini durdur', history: 'Kütüphane Tarihi' },
 ]
 const CONTACT = [
   ['Telegram', 'https://t.me/mahmod_faqe'],
@@ -134,7 +134,7 @@ ${LANGS.filter((x) => x.search).map((x) => `<link rel="alternate" hreflang="${x.
   </details>
   <nav class="side start"><a href="${home}#departments">${esc(t.departments.title)}</a><a href="${home}#introduction">${esc(t.intro.title)}</a></nav>
   <a class="crest" href="${l.path}" aria-label="${esc(t.title)}"><img src="/file/uor-logo.webp" width="173" height="176" alt=""></a>
-  <nav class="side end"><a href="${home}#history">${esc(t.history.title)}</a><a href="${home}#about">${esc(t.about.title)}</a></nav>
+  <nav class="side end"><a href="${home}#history">${esc(l.history)}</a><a href="${home}#about">${esc(t.about.title)}</a></nav>
   <button type="button" class="theme" aria-label="${esc(l.theme)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
 </div></div>
 </header>

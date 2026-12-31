@@ -52,8 +52,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .low .bar { background: var(--deep); border-color: rgba(220, 196, 138, .35); }
 .low .rail { display: none; }
 .low .bar .wrap { height: 72px; }
-.side { display: flex; gap: clamp(20px, 3vw, 44px); }
-.side.start { justify-content: flex-end; }
+.side { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 420px); text-align: center; }
+.side.start { justify-self: end; }
 .side a { padding: 10px 0; text-decoration: none; font-size: .98rem; text-shadow: 0 0 14px rgba(20, 4, 7, .7); }
 .side a:hover { color: var(--gold); }
 .crest { grid-column: 2; justify-self: center; align-self: start; margin-top: 12px; }
@@ -156,8 +156,13 @@ main > .shelf { padding-top: 172px; }
 .books span { display: -webkit-box; overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: .95rem; line-height: 1.65; }
 .books a:hover span { color: var(--accent); text-decoration: underline; }
 
+@media (min-width: 600px) { .prose p, .about p { text-align: justify; } }
 @media (min-width: 760px) {
   .photos { grid-template-columns: 1fr 1fr; }
+  #history .prose { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; max-width: none; }
+  #history h2 { grid-column: 1 / -1; }
+  #history p { padding-inline-end: 12px; }
+  #history p + p { padding-inline: 12px 0; }
   .shelves a { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr) auto; align-items: center; padding: 26px 0; }
   .shelves em { margin: 0; }
 }

@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://sc-library.biio.dev/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
+  <url><loc>https://sc-library.biio.dev/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/</loc></url>
 </urlset>

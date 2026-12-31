@@ -6,14 +6,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 const SITE = 'https://sc-library.biio.dev'
 const texts = JSON.parse(readFileSync('content/texts.json', 'utf8'))
 const LANGS = [
-  { id: 'ku-sorani', path: '/', tag: 'ckb', search: 'ku', name: 'سۆرانی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زمان', skip: 'بڕۆ بۆ ناوەڕۆک' },
-  { id: 'ku-badini', path: '/badini/', tag: 'kmr-Arab', name: 'بادینی', dir: 'rtl', theme: 'ڕوون یان تاری', choose: 'زمان', skip: 'هەڕە ناڤەڕۆکێ' },
-  { id: 'ku-badini-lat', path: '/badini-latin/', tag: 'kmr-Latn', search: 'ku-Latn', name: 'Badînî', dir: 'ltr', theme: 'Ronî an tarî', choose: 'Ziman', skip: 'Here naverokê' },
-  { id: 'ku-hawrami', path: '/hawrami/', tag: 'hac', name: 'هەورامی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زوان', skip: 'بچۆ بۆ ناوەڕۆک' },
-  { id: 'en', path: '/en/', tag: 'en', search: 'en', name: 'English', dir: 'ltr', theme: 'Light or dark', choose: 'Language', skip: 'Skip to the content' },
-  { id: 'ar', path: '/ar/', tag: 'ar', search: 'ar', name: 'العربية', dir: 'rtl', theme: 'فاتح أو داكن', choose: 'اللغة', skip: 'انتقل إلى المحتوى' },
-  { id: 'fa', path: '/fa/', tag: 'fa', search: 'fa', name: 'فارسی', dir: 'rtl', theme: 'روشن یا تیره', choose: 'زبان', skip: 'رفتن به محتوا' },
-  { id: 'tr', path: '/tr/', tag: 'tr', search: 'tr', name: 'Türkçe', dir: 'ltr', theme: 'Açık veya koyu', choose: 'Dil', skip: 'İçeriğe geç' },
+  { id: 'ku-sorani', path: '/', tag: 'ckb', search: 'ku', name: 'سۆرانی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زمان', skip: 'بڕۆ بۆ ناوەڕۆک', still: 'ڕاگرتنی گۆڕینی وێنەکان' },
+  { id: 'ku-badini', path: '/badini/', tag: 'kmr-Arab', name: 'بادینی', dir: 'rtl', theme: 'ڕوون یان تاری', choose: 'زمان', skip: 'هەڕە ناڤەڕۆکێ', still: 'ڕاوەستاندنا وێنەیان' },
+  { id: 'ku-badini-lat', path: '/badini-latin/', tag: 'kmr-Latn', search: 'ku-Latn', name: 'Badînî', dir: 'ltr', theme: 'Ronî an tarî', choose: 'Ziman', skip: 'Here naverokê', still: 'Rawestandina wêneyan' },
+  { id: 'ku-hawrami', path: '/hawrami/', tag: 'hac', name: 'هەورامی', dir: 'rtl', theme: 'ڕووناک یان تاریک', choose: 'زوان', skip: 'بچۆ بۆ ناوەڕۆک', still: 'ڕاگرتنی وێنەکان' },
+  { id: 'en', path: '/en/', tag: 'en', search: 'en', name: 'English', dir: 'ltr', theme: 'Light or dark', choose: 'Language', skip: 'Skip to the content', still: 'Stop the pictures from changing' },
+  { id: 'ar', path: '/ar/', tag: 'ar', search: 'ar', name: 'العربية', dir: 'rtl', theme: 'فاتح أو داكن', choose: 'اللغة', skip: 'انتقل إلى المحتوى', still: 'إيقاف تبديل الصور' },
+  { id: 'fa', path: '/fa/', tag: 'fa', search: 'fa', name: 'فارسی', dir: 'rtl', theme: 'روشن یا تیره', choose: 'زبان', skip: 'رفتن به محتوا', still: 'توقف تغییر تصویرها' },
+  { id: 'tr', path: '/tr/', tag: 'tr', search: 'tr', name: 'Türkçe', dir: 'ltr', theme: 'Açık veya koyu', choose: 'Dil', skip: 'İçeriğe geç', still: 'Resimlerin değişmesini durdur' },
 ]
 const CONTACT = [
   ['Telegram', 'https://t.me/mahmod_faqe'],
@@ -61,35 +61,45 @@ ${LANGS.filter((x) => x.search).map((x) => `<link rel="alternate" hreflang="${x.
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="960">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#21143d">
-<link rel="preload" href="/fonts/${l.dir === 'rtl' ? 'kufi' : 'schibsted'}.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#2a0b10">
+<link rel="preload" href="/fonts/${l.dir === 'rtl' ? 'kufi' : 'geist'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${STYLE}">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 </head>
 <body>
 <a class="skip" href="#main">${esc(l.skip)}</a>
-<header class="top"><div class="wrap">
-  <a class="name" href="${l.path}"><img src="/file/uor-logo.webp" width="173" height="176" alt=""><span><b>${esc(t.university)}</b>${esc(t.library)}</span></a>
-  <div class="tools">
-    <details class="langs"><summary aria-label="${esc(l.choose)}: ${esc(l.name)}">${esc(l.name)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ul>${LANGS.map((x) => `<li><a href="${x.path}" lang="${x.tag}" dir="${x.dir}"${x === l ? ' aria-current="page"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul>
-    </details>
-    <button type="button" class="theme" aria-label="${esc(l.theme)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
-  </div>
-</div></header>
+<header class="top">
+<div class="rail"><div class="wrap">
+  <b>${esc(t.university)}</b>
+  <ul>${LANGS.map((x) => `<li><a href="${x.path}" lang="${x.tag}" dir="${x.dir}"${x === l ? ' aria-current="page"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul>
+</div></div>
+<div class="bar"><div class="wrap">
+  <details class="langs"><summary aria-label="${esc(l.choose)}: ${esc(l.name)}">${esc(l.name)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ul>${LANGS.map((x) => `<li><a href="${x.path}" lang="${x.tag}" dir="${x.dir}"${x === l ? ' aria-current="page"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul>
+  </details>
+  <nav class="side start"><a href="#departments">${esc(t.departments.title)}</a><a href="#introduction">${esc(t.intro.title)}</a></nav>
+  <a class="crest" href="${l.path}" aria-label="${esc(t.title)}"><img src="/file/uor-logo.webp" width="173" height="176" alt=""></a>
+  <nav class="side end"><a href="#history">${esc(t.history.title)}</a><a href="#about">${esc(t.about.title)}</a></nav>
+  <button type="button" class="theme" aria-label="${esc(l.theme)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+</div></div>
+</header>
 <main id="main">
-<section class="first"><div class="wrap">
-  <div class="words">
-    <h1><small>${esc(t.welcome)}</small> ${esc(t.title)}</h1>
-    <p>${esc(t.lead)}</p>
-    <h2>${esc(t.main.title)}</h2>
-    <div class="doors">
-${t.main.links.map(([text, to], i) => `      <a class="door${i ? ' second' : ''}" href="${to}" ${out}>${esc(text)}</a>`).join('\n')}
+<section class="first">
+  <div class="stage">
+    <div class="photos-behind" aria-hidden="true">${[2, 3, 4, 1].map((n, i) => (i ? `<img data-src="/file/image${n}.webp" alt="">` : `<img class="on" src="/file/image${n}.webp" srcset="/file/image${n}-s.webp 720w, /file/image${n}.webp 1440w" sizes="100vw" alt="" fetchpriority="high">`)).join('')}</div>
+    <div class="wrap words">
+      <h1><small>${esc(t.welcome)}</small> ${esc(t.title)}</h1>
+      <p class="of">${esc(t.university)}</p>
+      <p>${esc(t.lead)}</p>
     </div>
+    <button type="button" class="still" aria-label="${esc(l.still)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 7v10M15 7v10"/><path class="play" d="M9 6.5v11l8.5-5.5z"/></svg></button>
   </div>
-  ${photo(2, '(min-width: 900px) 520px, 100vw', 'fetchpriority="high"')}
-</div></section>
+  <div class="band"><div class="wrap">
+    <h2>${esc(t.main.title)}</h2>
+${t.main.links.map(([text, to], i) => `    <a class="door${i ? ' second' : ''}" href="${to}" ${out}>${esc(text)}${ARROW}</a>`).join('\n')}
+  </div></div>
+</section>
 <section class="wrap" id="departments">
 <h2>${esc(t.departments.title)}</h2>
 <ul class="shelves">

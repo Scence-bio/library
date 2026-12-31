@@ -26,6 +26,39 @@ document.addEventListener('keydown', (e) => {
   langs.querySelector('summary').focus()
 })
 
+const header = $('.top')
+const onScroll = () => header.classList.toggle('low', scrollY > 40)
+addEventListener('scroll', onScroll, { passive: true })
+onScroll()
+
+// The photographs behind the title change every seven seconds, unless somebody wants them still.
+const photos = [...document.querySelectorAll('.photos-behind img')]
+const still = $('.still')
+let shown = 0
+let timer = 0
+function next() {
+  const to = photos[(shown + 1) % photos.length]
+  if (to.dataset.src) {
+    to.src = to.dataset.src
+    delete to.dataset.src
+  }
+  to.decode().then(
+    () => {
+      photos[shown].classList.remove('on')
+      to.classList.add('on')
+      shown = photos.indexOf(to)
+    },
+    () => {},
+  )
+}
+function rest(on) {
+  clearInterval(timer)
+  if (!on) timer = setInterval(() => document.hidden || next(), 7000)
+  still.setAttribute('aria-pressed', on)
+}
+still.addEventListener('click', () => rest(still.getAttribute('aria-pressed') !== 'true'))
+rest(matchMedia('(prefers-reduced-motion: reduce)').matches)
+
 // The counter keeps an answer for four hours. A first day that changes every hour brings a new one.
 const first = new Date(Date.UTC(2000, 0, 1 + (Math.floor(Date.now() / 36e5) % 5000))).toISOString().slice(0, 10)
 fetch(`https://mahmodfaqe.goatcounter.com/counter/TOTAL.json?start=${first}`)

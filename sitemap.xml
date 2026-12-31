@@ -1,11 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sc-library.biio.dev/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/badini/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/badini-latin/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/badini-latin/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/hawrami/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/hawrami/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/en/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/en/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/ar/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/ar/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/fa/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/fa/books/general-2/</loc></url>
   <url><loc>https://sc-library.biio.dev/tr/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/biology/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/chemistry/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/physics/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/medical-laboratory/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/civil-engineering/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/general-1/</loc></url>
+  <url><loc>https://sc-library.biio.dev/tr/books/general-2/</loc></url>
 </urlset>

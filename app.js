@@ -28,36 +28,85 @@ document.addEventListener('keydown', (e) => {
 
 const header = $('.top')
 const onScroll = () => header.classList.toggle('low', scrollY > 40)
+const still = $('.still')
 addEventListener('scroll', onScroll, { passive: true })
 onScroll()
 
-// The photographs behind the title change every seven seconds, unless somebody wants them still.
-const photos = [...document.querySelectorAll('.photos-behind img')]
-const still = $('.still')
-let shown = 0
-let timer = 0
-function next() {
-  const to = photos[(shown + 1) % photos.length]
-  if (to.dataset.src) {
-    to.src = to.dataset.src
-    delete to.dataset.src
+if (still) {
+  // The photographs behind the title change every seven seconds, unless somebody wants them still.
+  const photos = [...document.querySelectorAll('.photos-behind img')]
+  let shown = 0
+  let timer = 0
+  function next() {
+    const to = photos[(shown + 1) % photos.length]
+    if (to.dataset.src) {
+      to.src = to.dataset.src
+      delete to.dataset.src
+    }
+    to.decode().then(
+      () => {
+        photos[shown].classList.remove('on')
+        to.classList.add('on')
+        shown = photos.indexOf(to)
+      },
+      () => {},
+    )
   }
-  to.decode().then(
-    () => {
-      photos[shown].classList.remove('on')
-      to.classList.add('on')
-      shown = photos.indexOf(to)
-    },
-    () => {},
-  )
+  function rest(on) {
+    clearInterval(timer)
+    if (!on) timer = setInterval(() => document.hidden || next(), 7000)
+    still.setAttribute('aria-pressed', on)
+  }
+  still.addEventListener('click', () => rest(still.getAttribute('aria-pressed') !== 'true'))
+  rest(matchMedia('(prefers-reduced-motion: reduce)').matches)
 }
-function rest(on) {
-  clearInterval(timer)
-  if (!on) timer = setInterval(() => document.hidden || next(), 7000)
-  still.setAttribute('aria-pressed', on)
+
+// Search and choice on the page of a shelf.
+const books = $('#books')
+if (books) {
+  // One spelling for the letters that keyboards write differently, and one kind of digits.
+  const fold = (s) =>
+    s
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u0640\u200b-\u200f]/g, '')
+      .replace(/[كڪ]/g, 'ک')
+      .replace(/[يىیێئ]/g, 'ی')
+      .replace(/[ةەه]/g, 'ه')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/[ۆۊؤ]/g, 'و')
+      .replace(/ڕ/g, 'ر')
+      .replace(/ڵ/g, 'ل')
+      .replace(/[٠-٩۰-۹]/g, (d) => d.charCodeAt(0) & 15)
+      .replace(/ı/g, 'i')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+  const all = [...books.children].map((li) => ({ li, text: fold(li.querySelector('span').textContent), lang: li.dataset.l, subject: li.dataset.s }))
+  const q = $('#q')
+  const tongue = $('#tongue')
+  const subject = $('#subject')
+  const sum = $('#sum')
+  const word = sum.lastChild.data
+  const show = () => {
+    const asked = fold(q.value).split(' ').filter(Boolean)
+    let n = 0
+    for (const b of all) {
+      const on = asked.every((w) => b.text.includes(w)) && (!tongue?.value || b.lang === tongue.value) && (!subject?.value || b.subject === subject.value)
+      b.li.hidden = !on
+      if (on) n++
+    }
+    if (n) sum.replaceChildren(Object.assign(document.createElement('b'), { textContent: digits(n) }), word)
+    else sum.textContent = $('.find').dataset.none
+  }
+  for (const field of [q, tongue, subject]) field?.addEventListener('input', show)
+  // The browser fills the fields again when somebody comes back.
+  addEventListener('pageshow', show)
+  const gone = (img) => {
+    const title = img.nextElementSibling
+    img.replaceWith(Object.assign(document.createElement('i'), { textContent: title.textContent, dir: 'auto' }))
+  }
+  books.addEventListener('error', (e) => gone(e.target), true)
+  for (const img of books.querySelectorAll('img')) if (img.complete && img.src && !img.naturalWidth && img.currentSrc) gone(img)
 }
-still.addEventListener('click', () => rest(still.getAttribute('aria-pressed') !== 'true'))
-rest(matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 // The counter keeps an answer for four hours. A first day that changes every hour brings a new one.
 const first = new Date(Date.UTC(2000, 0, 1 + (Math.floor(Date.now() / 36e5) % 5000))).toISOString().slice(0, 10)

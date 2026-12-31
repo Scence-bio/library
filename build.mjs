@@ -12,12 +12,12 @@ for (const [name, list] of Object.entries(JSON.parse(readFileSync('content/picks
   books[name] = list.filter(([id]) => every.has(id) || console.log(`no longer there: ${name}, ${id}`)).map(([id, title]) => [id, title, every.get(id)[2], '', every.get(id)[4]])
 }
 /** In the order of texts.json. */
-const DEPARTMENTS = ['biology', 'chemistry', 'physics', 'medical-laboratory', 'civil-engineering', 'biotechnology', 'software-engineering']
+const DEPARTMENTS = ['biology', 'chemistry', 'physics', 'medical-laboratory', 'biotechnology', 'civil-engineering', 'software-engineering']
 const SHELVES = [...DEPARTMENTS, 'general']
 /** The general library holds every book once, under its subject. The two folders it consists of come first. */
 const SUBJECT_OF = { biology: 'بایۆلۆجی', chemistry: 'کیمیا', physics: 'فیزیا', 'medical-laboratory': 'زانستی تاقیگەی پزیشکی', 'civil-engineering': 'ئەندازیاری شارستانی' }
 const once = new Map()
-for (const name of ['general-1', 'general-2', ...DEPARTMENTS.slice(0, 5)]) {
+for (const name of ['general-1', 'general-2', ...Object.keys(SUBJECT_OF)]) {
   for (const [id, title, lang, subject, kind] of books[name]) if (!once.has(id)) once.set(id, [id, title, lang, subject || SUBJECT_OF[name], kind])
 }
 books.general = [...once.values()]

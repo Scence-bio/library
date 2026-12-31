@@ -39,9 +39,9 @@ if (still) {
   let timer = 0
   function next() {
     const to = photos[(shown + 1) % photos.length]
-    if (to.dataset.src) {
-      to.src = to.dataset.src
-      delete to.dataset.src
+    for (const waiting of to.parentElement.querySelectorAll('[data-srcset]')) {
+      waiting.srcset = waiting.dataset.srcset
+      delete waiting.dataset.srcset
     }
     to.decode().then(
       () => {
@@ -58,7 +58,9 @@ if (still) {
     still.setAttribute('aria-pressed', on)
   }
   still.addEventListener('click', () => rest(still.getAttribute('aria-pressed') !== 'true'))
-  rest(matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // On a slow or costly connection the first photograph is enough, until somebody asks for the others.
+  const line = navigator.connection
+  rest(matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(line?.saveData) || /2g|3g/.test(line?.effectiveType ?? ''))
 }
 
 // Search and choice on the page of a shelf.
@@ -105,6 +107,7 @@ if (books) {
   const gone = (img) => {
     const id = img.src.match(/\/d\/([\w-]+)=/)?.[1]
     if (id) {
+      img.removeAttribute('srcset')
       img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w320`
       return
     }
@@ -115,8 +118,9 @@ if (books) {
   for (const img of books.querySelectorAll('img')) if (img.complete && img.src && !img.naturalWidth && img.currentSrc) gone(img)
 }
 
-// The counter keeps an answer for four hours. A first day that changes every hour brings a new one.
-const first = new Date(Date.UTC(2000, 0, 1 + (Math.floor(Date.now() / 36e5) % 5000))).toISOString().slice(0, 10)
+// The counter keeps an answer for four hours. A first day that changes every five minutes, always long before
+// the site existed, brings a new one.
+const first = new Date(Date.UTC(2000, 0, 1 + (Math.floor(Date.now() / 3e5) % 5000))).toISOString().slice(0, 10)
 fetch(`https://mahmodfaqe.goatcounter.com/counter/TOTAL.json?start=${first}`)
   .then((r) => r.json())
   .then(({ count }) => {

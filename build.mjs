@@ -86,8 +86,13 @@ const STYLE = stamp('style.css')
 const SCRIPT = stamp('app.js')
 const p = (list) => list.map((x) => `<p>${esc(x)}</p>`).join('\n')
 const out = 'target="_blank" rel="noopener"'
+const sizesOf = (n, type) => [720, 1080, 1440].map((w) => `/file/image${n}-${w}.${type} ${w}w`).join(', ')
 const photo = (n, sizes, more = 'loading="lazy"') =>
-  `<img src="/file/image${n}-s.webp" srcset="/file/image${n}-s.webp 720w, /file/image${n}.webp 1440w" sizes="${sizes}" width="1440" height="960" alt="" ${more}>`
+  `<picture><source type="image/avif" srcset="${sizesOf(n, 'avif')}" sizes="${sizes}"><img src="/file/image${n}-720.webp" srcset="${sizesOf(n, 'webp')}" sizes="${sizes}" width="1440" height="960" alt="" ${more}></picture>`
+/** A photograph behind the title that waits for its turn; app.js asks for it. */
+const later = (n) => `<picture><source type="image/avif" data-srcset="${sizesOf(n, 'avif')}" sizes="100vw"><img data-srcset="${sizesOf(n, 'webp')}" sizes="100vw" alt=""></picture>`
+/** Google draws the first page as a JPEG in the size asked for, seven times lighter than its usual PNG. */
+const cover = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}-rj-l60`
 const ARROW = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 /** What stands on every page. path is the part behind the language: '' or 'books/biology/'. */
@@ -117,7 +122,7 @@ ${LANGS.filter((x) => x.search).map((x) => `<link rel="alternate" hreflang="${x.
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a0b10">
 <link rel="preload" href="/fonts/${l.dir === 'rtl' ? 'kufi' : 'geist'}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${STYLE}">
+${path ? '<link rel="preconnect" href="https://lh3.googleusercontent.com">\n' : ''}<link rel="stylesheet" href="${STYLE}">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 </head>
@@ -157,7 +162,7 @@ function homePage(l) {
   }
   const body = `<section class="first">
   <div class="stage">
-    <div class="photos-behind" aria-hidden="true">${[2, 3, 4, 1].map((n, i) => (i ? `<img data-src="/file/image${n}.webp" alt="">` : `<img class="on" src="/file/image${n}.webp" srcset="/file/image${n}-s.webp 720w, /file/image${n}.webp 1440w" sizes="100vw" alt="" fetchpriority="high">`)).join('')}</div>
+    <div class="photos-behind" aria-hidden="true">${photo(2, '100vw', 'class="on" fetchpriority="high"')}${[3, 4, 1].map(later).join('')}</div>
     <div class="wrap words">
       <h1><small>${esc(t.welcome)}</small> ${esc(t.title)}</h1>
       <p class="of">${esc(t.university)}</p>
@@ -223,7 +228,7 @@ function shelfPage(l, name) {
 ${subjects.length ? `  <label><span>${esc(w.subject)}</span><select id="subject"><option value="">${esc(w.all)}</option>${subjects.map((x, i) => `<option value="${i}">${esc(said(x))}</option>`).join('')}</select></label>\n` : ''}${langs.length > 1 ? `  <label><span>${esc(w.language)}</span><select id="tongue"><option value="">${esc(w.all)}</option>${langs.map((x) => `<option value="${x}">${esc(x === 'mul' ? w.several : TONGUES[x])}</option>`).join('')}</select></label>\n` : ''}</div>
 <p class="sum"><span id="sum" role="status"><b>${number(l, list.length)}</b> ${esc(w.books)}</span>${drive ? `<a href="${drive}" ${out}>${esc(name === 'civil-engineering' ? w.source : w.drive)}</a>` : at < 0 ? `<span class="folders">Google Drive: ${t.main.folders.map((to, i) => `<a href="${to}" ${out}>${number(l, i + 1)}</a>`).join(' ')}</span>` : ''}</p>
 <ul class="books" id="books">
-${list.map(([id, n, tongue, subject, kind]) => `<li data-l="${tongue}"${subject ? ` data-s="${subjects.indexOf(subject)}"` : ''}><a href="https://drive.google.com/file/d/${id}/view" ${out}>${kind ? `<i dir="auto">${esc(n || title)}</i>` : `<img src="https://lh3.googleusercontent.com/d/${id}=w320" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`}<span dir="auto">${esc(n || title)}</span></a></li>`).join('\n')}
+${list.map(([id, n, tongue, subject, kind], i) => `<li data-l="${tongue}"${subject ? ` data-s="${subjects.indexOf(subject)}"` : ''}><a href="https://drive.google.com/file/d/${id}/view" ${out}>${kind ? `<i dir="auto">${esc(n || title)}</i>` : `<img src="${cover(id, 320)}" srcset="${cover(id, 200)} 200w, ${cover(id, 320)} 320w, ${cover(id, 480)} 480w" sizes="(max-width: 480px) 34vw, 160px" alt="" ${i < 6 ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'} decoding="async" referrerpolicy="no-referrer">`}<span dir="auto">${esc(n || title)}</span></a></li>`).join('\n')}
 </ul>
 </section>
 `

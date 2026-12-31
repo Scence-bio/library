@@ -160,5 +160,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .band h2 { font-size: 1.2rem; }
 }
 @media (min-width: 600px) and (max-width: 1100px) { .band .wrap { grid-template-columns: 1fr 1fr; } .band h2 { grid-column: 1 / -1; } }
+@media (max-height: 480px) {
+  .stage { padding: 84px 0 24px; }
+  h1 { font-size: 2rem; }
+  h1 small { margin-bottom: 0; font-size: .95rem; }
+  .of { margin-top: 2px; }
+  .words p + p { margin-top: 6px; padding-inline: 60px; }
+  .still { bottom: 12px; }
+  .band .wrap { grid-template-columns: 1fr 1.2fr 1.2fr; padding-block: 12px; }
+  .band h2 { grid-column: auto; }
+  .door { min-height: 48px; padding: 6px 16px; font-size: .95rem; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .top, .skip, .photos, .pair img, .photos-behind, .still, #visits { display: none; } .first, .about, footer { min-height: 0; background: none; color: #000; } .first *, .about *, footer * { color: #000 !important; } .stage { padding: 0; } .stage::before { display: none; } }

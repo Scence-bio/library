@@ -64,15 +64,12 @@
   },
   "main": {
    "title": "کتێبخانەی سەرەکی",
-   "links": [
-    [
-     "چوونە ناو کتێبخانەی گشتی ١",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "چوونە ناو کتێبخانەی گشتی ٢",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "کتێبخانەی گشتی",
+   "enter": "چوونە ناو کتێبخانەی گشتی",
+   "text": "هەموو کتێبەکانی کتێبخانەکە لە یەک شوێندا",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -103,6 +100,16 @@
      "کتێبخانەی ئەندازیاری شارستانی",
      "پەرتووکەکانی بواری ئەندازیاری شارستانی",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "کتێبخانەی بەشی بایۆتەکنەلۆجی",
+     "پەرتووکەکانی بواری بایۆتەکنەلۆجی، بۆماوە و بایۆلۆجیی گەردی",
+     ""
+    ],
+    [
+     "کتێبخانەی ئەندازیاری پڕۆگرامسازی",
+     "پەرتووکەکانی بواری پڕۆگرامسازی، زیرەکیی دەستکرد و زانستی کۆمپیوتەر",
+     ""
     ]
    ]
   },
@@ -181,15 +188,12 @@
   },
   "main": {
    "title": "کتێبخانەیا سەرەکە",
-   "links": [
-    [
-     "بکەڤن کتێبخانەیا سەرەکە ١",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "بکەڤن کتێبخانەیا سەرەکە ٢",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "کتێبخانەیا گشتی",
+   "enter": "بکەڤن کتێبخانەیا گشتی",
+   "text": "هەمی پرتوکێن کتێبخانێ ل ئێک جهـ",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -220,6 +224,16 @@
      "پرتوکخانەیا ئەندازیاریا شاری",
      "پرتوک و چاوکانیێن بوارێ ئەندازیاریا شاری",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "بەشێ بایۆتەکنەلۆجیێ",
+     "پرتوکێن بایۆتەکنەلۆجی، جینیتیک و بایۆلۆجیا گەردی",
+     ""
+    ],
+    [
+     "پرتوکخانەیا ئەندازیاریا پڕۆگرامسازی",
+     "پرتوکێن پڕۆگرامسازی، ژیریا دەستکرد و زانستێ کۆمپیوتەری",
+     ""
     ]
    ]
   },
@@ -298,15 +312,12 @@
   },
   "main": {
    "title": "Kitêbxaneya Sereke",
-   "links": [
-    [
-     "Têkeve Kitêbxaneya Giştî 1",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "Têkeve Kitêbxaneya Giştî 2",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "Kitêbxaneya Giştî",
+   "enter": "Têkeve Kitêbxaneya Giştî",
+   "text": "Hemû pirtûkên kitêbxaneyê li yek cihî",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -337,6 +348,16 @@
      "Kitêbxaneya Endezyariya Sivîl",
      "Pirtûk û çavkaniyên qada endezyariya sivîl",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "Pirtûkxaneya Beşa Biyoteknolojiyê",
+     "Pirtûkên biyoteknolojî, genetîk û biyolojiya molekulî",
+     ""
+    ],
+    [
+     "Kitêbxaneya Endezyariya Bernamesaziyê",
+     "Pirtûkên bernamesazî, zîrekiya destkirî û zanista komputerê",
+     ""
     ]
    ]
   },
@@ -412,15 +433,12 @@
   },
   "main": {
    "title": "کتێبخانەی سەرەکی",
-   "links": [
-    [
-     "بچۆ ناو کتێبخانەی گشتی ١",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "بچۆ ناو کتێبخانەی گشتی ٢",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "کتێبخانەی گشتی",
+   "enter": "بچۆ ناو کتێبخانەی گشتی",
+   "text": "هەموو کتێبەکانی کتێبخانەکە لە یەک شوێندا",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -451,6 +469,16 @@
      "کتێبخانەیا ئەندازیاری شارستانی",
      "کتێبەکانی بواری ئەندازیاری شارستانی",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "کتێبخانەیا بەشی بایۆتەکنەلۆجی",
+     "کتێبەکانی بایۆتەکنەلۆجی، ژینیتیک و بایۆلۆجیی گەردی",
+     ""
+    ],
+    [
+     "کتێبخانەیا ئەندازیاری پڕۆگرامسازی",
+     "کتێبەکانی پڕۆگرامسازی، زیرەکیی دەستکرد و زانستی کۆمپیوتەر",
+     ""
     ]
    ]
   },
@@ -529,15 +557,12 @@
   },
   "main": {
    "title": "Main Library",
-   "links": [
-    [
-     "Enter General Library 1",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "Enter General Library 2",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "General Library",
+   "enter": "Enter General Library",
+   "text": "All books of the library in one place",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -568,6 +593,16 @@
      "Civil Engineering Library",
      "Books and resources in the field of civil engineering",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "Biotechnology Department Library",
+     "Books on biotechnology, genetics and molecular biology",
+     ""
+    ],
+    [
+     "Software Engineering Library",
+     "Books on programming, artificial intelligence and computer science",
+     ""
     ]
    ]
   },
@@ -646,15 +681,12 @@
   },
   "main": {
    "title": "المكتبة الرئيسية",
-   "links": [
-    [
-     "دخول إلى المكتبة العامة ١",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "دخول إلى المكتبة العامة ٢",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "المكتبة العامة",
+   "enter": "دخول إلى المكتبة العامة",
+   "text": "جميع كتب المكتبة في مكان واحد",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -685,6 +717,16 @@
      "مكتبة الهندسة المدنية",
      "الكتب والمصادر في مجال الهندسة المدنية",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "مكتبة قسم التقانة الحيوية",
+     "كتب التقانة الحيوية والوراثة والأحياء الجزيئية",
+     ""
+    ],
+    [
+     "مكتبة هندسة البرمجيات",
+     "كتب البرمجة والذكاء الاصطناعي وعلوم الحاسوب",
+     ""
     ]
    ]
   },
@@ -763,15 +805,12 @@
   },
   "main": {
    "title": "کتابخانه اصلی",
-   "links": [
-    [
-     "ورود به کتابخانه عمومی ۱",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "ورود به کتابخانه عمومی ۲",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "کتابخانه عمومی",
+   "enter": "ورود به کتابخانه عمومی",
+   "text": "همه کتاب‌های کتابخانه در یک جا",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -802,6 +841,16 @@
      "کتابخانه مهندسی عمران",
      "کتاب‌ها و منابع در حوزه مهندسی عمران",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "کتابخانه گروه زیست‌فناوری",
+     "کتاب‌های زیست‌فناوری، ژنتیک و زیست‌شناسی مولکولی",
+     ""
+    ],
+    [
+     "کتابخانه مهندسی نرم‌افزار",
+     "کتاب‌های برنامه‌نویسی، هوش مصنوعی و علوم کامپیوتر",
+     ""
     ]
    ]
   },
@@ -880,15 +929,12 @@
   },
   "main": {
    "title": "Ana Kütüphane",
-   "links": [
-    [
-     "Genel Kütüphane 1'e Gir",
-     "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d"
-    ],
-    [
-     "Genel Kütüphane 2'ye Gir",
-     "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
-    ]
+   "name": "Genel Kütüphane",
+   "enter": "Genel Kütüphaneye Gir",
+   "text": "Kütüphanenin bütün kitapları bir arada",
+   "folders": [
+    "https://drive.google.com/drive/folders/12PipzBzMVgfr1tFSy-4bplnVMnNHTy4d",
+    "https://drive.google.com/drive/folders/1KkvwcZdKCZzV7gjExlnOdl1JnCELHCkC"
    ]
   },
   "departments": {
@@ -919,6 +965,16 @@
      "İnşaat Mühendisliği Kütüphanesi",
      "İnşaat mühendisliği alanındaki kitaplar ve kaynaklar",
      "https://bio.site/civil.engineer"
+    ],
+    [
+     "Biyoteknoloji Bölümü Kütüphanesi",
+     "Biyoteknoloji, genetik ve moleküler biyoloji kitapları",
+     ""
+    ],
+    [
+     "Yazılım Mühendisliği Kütüphanesi",
+     "Programlama, yapay zekâ ve bilgisayar bilimi kitapları",
+     ""
     ]
    ]
   },

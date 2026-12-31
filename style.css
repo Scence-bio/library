@@ -93,12 +93,11 @@ h1 small { display: block; margin-bottom: .3em; font-size: clamp(1rem, .9rem + .
 .still svg { width: 20px; }
 [aria-pressed="true"] .pause, [aria-pressed="false"] .play { display: none; }
 .band { border-top: 1px solid rgba(220, 196, 138, .5); }
-.band .wrap { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; align-items: center; gap: 16px 28px; padding-block: 26px max(26px, env(safe-area-inset-bottom)); }
+.band .wrap { display: grid; grid-template-columns: auto 1fr minmax(280px, 400px); align-items: center; gap: 16px 28px; padding-block: 26px max(26px, env(safe-area-inset-bottom)); }
 .band h2 { font-size: 1.4rem; }
+.band p { color: #d8cbc0; }
 .door { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; padding: 10px 22px; border: 1px solid var(--gold); background: var(--gold); color: var(--deep); font-weight: 500; text-decoration: none; }
 .door:hover { background: #ead6a4; }
-.door.second { background: none; color: var(--gold); }
-.door.second:hover { background: rgba(220, 196, 138, .12); }
 
 main > section { padding-block: clamp(56px, 8vw, 104px); }
 main > .first { padding: 0; }
@@ -148,6 +147,7 @@ main > .shelf { padding-top: 172px; }
 .find input, .find select { width: 100%; height: 50px; padding: 0 14px; border: 1px solid var(--soft); border-radius: 0; background: var(--page); color: var(--text); font: inherit; font-size: 1rem; line-height: 1.5; }
 .sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin-top: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--text); }
 .sum a { color: var(--accent); }
+.folders a { display: inline-block; min-width: 32px; text-align: center; }
 .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 32px 24px; margin-top: 28px; }
 .books li { content-visibility: auto; contain-intrinsic-size: 1px auto 310px; }
 .books a { display: block; text-decoration: none; }
@@ -176,10 +176,11 @@ main > .shelf { padding-top: 172px; }
   .crest img, .low .crest img { width: 50px; }
   .stage { padding: 110px 0 84px; }
   main > .shelf { padding-top: 100px; }
-  .band .wrap { grid-template-columns: 1fr; gap: 12px; padding-block: 18px max(20px, env(safe-area-inset-bottom)); }
+  .band .wrap { grid-template-columns: 1fr; gap: 4px 20px; padding-block: 18px max(20px, env(safe-area-inset-bottom)); }
   .band h2 { font-size: 1.2rem; }
+  .band p { margin-bottom: 8px; line-height: 1.6; }
 }
-@media (min-width: 600px) and (max-width: 1100px) { .band .wrap { grid-template-columns: 1fr 1fr; } .band h2 { grid-column: 1 / -1; } }
+@media (min-width: 600px) and (max-width: 1100px) { .band .wrap { grid-template-columns: 1fr minmax(260px, 340px); } .band p { grid-column: 1; grid-row: 2; } .door { grid-column: 2; grid-row: 1 / 3; } }
 @media (max-height: 480px) {
   .stage { padding: 84px 0 24px; }
   h1 { font-size: 2rem; }
@@ -187,8 +188,7 @@ main > .shelf { padding-top: 172px; }
   .of { margin-top: 2px; }
   .words p + p { margin-top: 6px; padding-inline: 60px; }
   .still { bottom: 12px; }
-  .band .wrap { grid-template-columns: 1fr 1.2fr 1.2fr; padding-block: 12px; }
-  .band h2 { grid-column: auto; }
+  .band .wrap { padding-block: 12px; }
   .door { min-height: 48px; padding: 6px 16px; font-size: .95rem; }
 }
 @media (max-width: 480px) { .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } }

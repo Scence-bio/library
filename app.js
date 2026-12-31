@@ -100,7 +100,14 @@ if (books) {
   for (const field of [q, tongue, subject]) field?.addEventListener('input', show)
   // The browser fills the fields again when somebody comes back.
   addEventListener('pageshow', show)
+  // Google counts the pictures a site asks for, so they are asked for without its name (referrerpolicy). If one
+  // fails all the same, Drive has a second address for it, and after that the title stands in its place.
   const gone = (img) => {
+    const id = img.src.match(/\/d\/([\w-]+)=/)?.[1]
+    if (id) {
+      img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w320`
+      return
+    }
     const title = img.nextElementSibling
     img.replaceWith(Object.assign(document.createElement('i'), { textContent: title.textContent, dir: 'auto' }))
   }

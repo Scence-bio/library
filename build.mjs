@@ -6,11 +6,22 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 const SITE = 'https://sc-library.biio.dev'
 const texts = JSON.parse(readFileSync('content/texts.json', 'utf8'))
 const books = JSON.parse(readFileSync('content/books.json', 'utf8'))
-/** The five departments in the order of texts.json, then the two general libraries. */
-const SHELVES = ['biology', 'chemistry', 'physics', 'medical-laboratory', 'civil-engineering', 'general-1', 'general-2']
+/** Shelves without a folder of their own: books chosen from the others, with their full titles. */
+const every = new Map(Object.values(books).flat().map((b) => [b[0], b]))
+for (const [name, list] of Object.entries(JSON.parse(readFileSync('content/picks.json', 'utf8')))) {
+  books[name] = list.filter(([id]) => every.has(id) || console.log(`no longer there: ${name}, ${id}`)).map(([id, title]) => [id, title, every.get(id)[2], '', every.get(id)[4]])
+}
+/** In the order of texts.json. */
+const DEPARTMENTS = ['biology', 'chemistry', 'physics', 'medical-laboratory', 'civil-engineering', 'biotechnology', 'software-engineering']
+const SHELVES = [...DEPARTMENTS, 'general']
+/** The general library holds every book once, under its subject. The two folders it consists of come first. */
+const SUBJECT_OF = { biology: 'بایۆلۆجی', chemistry: 'کیمیا', physics: 'فیزیا', 'medical-laboratory': 'زانستی تاقیگەی پزیشکی', 'civil-engineering': 'ئەندازیاری شارستانی' }
+const once = new Map()
+for (const name of ['general-1', 'general-2', ...DEPARTMENTS.slice(0, 5)]) {
+  for (const [id, title, lang, subject, kind] of books[name]) if (!once.has(id)) once.set(id, [id, title, lang, subject || SUBJECT_OF[name], kind])
+}
+books.general = [...once.values()]
 const TONGUES = { ckb: 'کوردی', ar: 'العربية', en: 'English', fa: 'فارسی', tr: 'Türkçe' }
-/** The words "go into", which the links to the general libraries begin or end with. */
-const ENTER = /^(چوونە ناو|بکەڤن|Têkeve|بچۆ ناو|Enter|دخول إلى|ورود به) |'(e|ye) Gir$/
 const WORDS = {
   'ku-sorani': { search: 'گەڕان', hint: 'ناوی کتێب', subject: 'بابەت', language: 'زمانی کتێب', all: 'هەموو', several: 'چەند زمان', books: 'کتێب', none: 'هیچ کتێبێک نەدۆزرایەوە', drive: 'فۆڵدەرەکە لە Google Drive', source: 'سەرچاوەی ئەم کتێبانە' },
   'ku-badini': { search: 'گەڕیان', hint: 'ناڤێ پرتوکێ', subject: 'بابەت', language: 'زمانێ پرتوکێ', all: 'هەمی', several: 'چەند زمان', books: 'پرتوک', none: 'چ پرتوک نەهاتنە دیتن', drive: 'فۆلدەر ل Google Drive', source: 'ژێدەرێ ڤان پرتوکان' },
@@ -38,6 +49,7 @@ const SUBJECTS = {
   'ئاینی': ['Religion', 'الدين', 'دین', 'Din', 'Ol'],
   'هۆنراوە و ئەدەبیات': ['Poetry and literature', 'الشعر والأدب', 'شعر و ادبیات', 'Şiir ve edebiyat', 'Helbest û wêje'],
   'ئابووری': ['Economics', 'الاقتصاد', 'اقتصاد', 'Ekonomi', 'Aborî'],
+  'ئەندازیاری شارستانی': ['Civil engineering', 'الهندسة المدنية', 'مهندسی عمران', 'İnşaat mühendisliği', 'Endezyariya sivîl'],
   'ئەندازیاری': ['Engineering', 'الهندسة', 'مهندسی', 'Mühendislik', 'Endezyarî'],
   'تەکنەلۆجیای زانیاری': ['Information technology', 'تكنولوجيا المعلومات', 'فناوری اطلاعات', 'Bilgi teknolojisi', 'Teknolojiya agahiyê'],
   'جوگرافیا': ['Geography', 'الجغرافيا', 'جغرافیا', 'Coğrafya', 'Erdnîgarî'],
@@ -155,13 +167,14 @@ function homePage(l) {
   </div>
   <div class="band"><div class="wrap">
     <h2>${esc(t.main.title)}</h2>
-${t.main.links.map(([text], i) => `    <a class="door${i ? ' second' : ''}" href="${l.path}books/${SHELVES[5 + i]}/">${esc(text)}${ARROW}</a>`).join('\n')}
+    <p>${esc(t.main.text)}</p>
+    <a class="door" href="${l.path}books/general/">${esc(t.main.enter)}${ARROW}</a>
   </div></div>
 </section>
 <section class="wrap" id="departments">
 <h2>${esc(t.departments.title)}</h2>
 <ul class="shelves">
-${t.departments.list.map(([name, about], i) => `<li><a href="${l.path}books/${SHELVES[i]}/"><b>${esc(name)}</b><span>${esc(about)}</span><em>${esc(t.departments.enter)}${ARROW}</em></a></li>`).join('\n')}
+${t.departments.list.map(([name, about], i) => `<li><a href="${l.path}books/${DEPARTMENTS[i]}/"><b>${esc(name)}</b><span>${esc(about)}</span><em>${esc(t.departments.enter)}${ARROW}</em></a></li>`).join('\n')}
 </ul>
 </section>
 <section class="wrap pair" id="introduction">
@@ -197,8 +210,8 @@ function shelfPage(l, name) {
   const t = texts[l.id]
   const w = WORDS[l.id]
   const list = books[name]
-  const at = SHELVES.indexOf(name)
-  const [title, about, drive] = at < 5 ? t.departments.list[at] : [t.main.links[at - 5][0].replace(ENTER, ''), t.lead, t.main.links[at - 5][1]]
+  const at = DEPARTMENTS.indexOf(name)
+  const [title, about, drive] = at >= 0 ? t.departments.list[at] : [t.main.name, t.main.text, '']
   const subjects = [...new Set(list.map((b) => b[3]).filter(Boolean))]
   const langs = [...new Set(list.map((b) => b[2]))]
   const said = (subject) => (SUBJECTS[subject] ?? [])[SUBJECT_LANGS.indexOf(l.id)] ?? subject
@@ -208,9 +221,9 @@ function shelfPage(l, name) {
 <div class="find" data-none="${esc(w.none)}">
   <label class="q"><span>${esc(w.search)}</span><input type="search" id="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="${esc(w.hint)}"></label>
 ${subjects.length ? `  <label><span>${esc(w.subject)}</span><select id="subject"><option value="">${esc(w.all)}</option>${subjects.map((x, i) => `<option value="${i}">${esc(said(x))}</option>`).join('')}</select></label>\n` : ''}${langs.length > 1 ? `  <label><span>${esc(w.language)}</span><select id="tongue"><option value="">${esc(w.all)}</option>${langs.map((x) => `<option value="${x}">${esc(x === 'mul' ? w.several : TONGUES[x])}</option>`).join('')}</select></label>\n` : ''}</div>
-<p class="sum"><span id="sum" role="status"><b>${number(l, list.length)}</b> ${esc(w.books)}</span><a href="${drive}" ${out}>${esc(name === 'civil-engineering' ? w.source : w.drive)}</a></p>
+<p class="sum"><span id="sum" role="status"><b>${number(l, list.length)}</b> ${esc(w.books)}</span>${drive ? `<a href="${drive}" ${out}>${esc(name === 'civil-engineering' ? w.source : w.drive)}</a>` : at < 0 ? `<span class="folders">Google Drive: ${t.main.folders.map((to, i) => `<a href="${to}" ${out}>${number(l, i + 1)}</a>`).join(' ')}</span>` : ''}</p>
 <ul class="books" id="books">
-${list.map(([id, n, tongue, subject, kind]) => `<li data-l="${tongue}"${subject ? ` data-s="${subjects.indexOf(subject)}"` : ''}><a href="https://drive.google.com/file/d/${id}/view" ${out}>${kind ? `<i dir="auto">${esc(n || title)}</i>` : `<img src="https://lh3.googleusercontent.com/d/${id}=w320" alt="" loading="lazy" decoding="async">`}<span dir="auto">${esc(n || title)}</span></a></li>`).join('\n')}
+${list.map(([id, n, tongue, subject, kind]) => `<li data-l="${tongue}"${subject ? ` data-s="${subjects.indexOf(subject)}"` : ''}><a href="https://drive.google.com/file/d/${id}/view" ${out}>${kind ? `<i dir="auto">${esc(n || title)}</i>` : `<img src="https://lh3.googleusercontent.com/d/${id}=w320" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`}<span dir="auto">${esc(n || title)}</span></a></li>`).join('\n')}
 </ul>
 </section>
 `
@@ -225,6 +238,12 @@ for (const l of LANGS) {
     mkdirSync(`.${l.path}books/${name}`, { recursive: true })
     writeFileSync(`.${l.path}books/${name}/index.html`, shelfPage(l, name))
   }
+}
+// There were two general libraries for a few hours on 31 December 2026.
+for (const l of LANGS) for (const old of ['general-1', 'general-2']) {
+  const to = `${l.path}books/general/`
+  mkdirSync(`.${l.path}books/${old}`, { recursive: true })
+  writeFileSync(`.${l.path}books/${old}/index.html`, `<!doctype html>\n<html lang="${l.tag}">\n<meta charset="utf-8">\n<title>${esc(texts[l.id].main.name)}</title>\n<link rel="canonical" href="${SITE}${to}">\n<meta http-equiv="refresh" content="0; url=${to}">\n<a href="${to}">${esc(texts[l.id].main.name)}</a>\n</html>\n`)
 }
 // GitHub Pages shows this file for every address that does not exist.
 writeFileSync('404.html', homePage(LANGS[0]).replace('<title>', '<meta name="robots" content="noindex">\n<title>'))
